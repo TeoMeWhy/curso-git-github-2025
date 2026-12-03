@@ -1,8 +1,41 @@
-ls  -> lista arquivos
-cd  -> move entre diretórios
-pwd -> mostra diretório de trabalho
-cat -> exibe conteúdo do arquivo
-rm  -> remove arquivo ou diretório
-rm -rf   -> remove de forma recursiva e forçada todos diretórios
+[Navegacao e exploracao]
+pwd          -> exibe o caminho absoluto do diretorio atual
+whoami       -> exibe o usuario autenticado na sessao atual
+cd <dir>     -> entra no diretorio (caminho relativo ou absoluto a partir de /)
+cd /         -> vai para a raiz do sistema de arquivos
+cd ~         -> vai para o diretorio home do usuario atual
+cd ..        -> sobe um nivel na hierarquia de diretorios
+cd ../..     -> sobe multiplos niveis na hierarquia de diretorios
+ls           -> lista os itens visiveis do diretorio atual
+ls -a        -> inclui arquivos e diretorios ocultos (prefixo ., alem de . e ..)
 
-fodase
+[Criacao, leitura e escrita]
+mkdir <dir> [<dir2> ...] -> cria um ou mais diretorios
+mkdir -p <a/b/c>         -> cria diretorios aninhados e pais ausentes sem erro se ja existirem
+mkdir "nome com espaco"    -> trata espacos e caracteres especiais com aspas (ou escape \)
+cat <arq> [<arq2> ...]     -> exibe e concatena o conteudo de um ou mais arquivos no terminal
+echo "<texto>"             -> exibe o texto na saida padrao
+<cmd> > <arq>              -> grava a saida no arquivo, sobrescrevendo se ja existir
+<cmd> >> <arq>             -> anexa (append) a saida ao final do arquivo, criando-o se nao existir
+
+[Movimentacao, copia e remocao]
+mv <origem> <destino> -> move itens para um diretorio ou renomeia arquivo/diretorio
+cp <arq> <destino>    -> copia o arquivo para um diretorio ou cria copia com novo nome
+rm <arq> [<arq2> ...] -> remove um ou mais arquivos (nao remove diretorios)
+rmdir <dir>           -> remove diretorio vazio (ou rm -d <dir>)
+rm -r <dir>           -> remove diretorio e conteudo aninhado recursivamente
+rm -rf <dir>          -> remove recursivamente e forca sem confirmacao (usar com cautela)
+
+[Wildcards, pipes, inspecao e ajuda]
+* e ?              -> wildcards/globs expandidos pelo shell (* = zero ou mais chars; ? = 1 char)
+<cmd1> | <cmd2>    -> pipe: envia stdout de <cmd1> como stdin de <cmd2> sem arquivo intermediario
+wc <arq>           -> exibe contagem de linhas, palavras e bytes (-l linhas; -c bytes; -m chars)
+man <comando>      -> abre a pagina de manual do comando (help <comando> para builtins do Bash)
+
+[Privilegios e atalhos de terminal]
+sudo <comando>     -> executa o comando com privilegios de superuser usando a senha do usuario
+su / sudo su       -> abre sessao como outro usuario ou root (usar com cautela)
+exit ou Ctrl + D   -> encerra o shell/sessao atual ou envia EOF
+Ctrl + C           -> envia SIGINT para cancelar/interromper o comando em execucao
+q                  -> sai de paginadores/visualizadores interativos (less, man, git)
+Ctrl + Shift + C/V -> copia e cola selecao no terminal
