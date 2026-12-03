@@ -1,16 +1,56 @@
-git init .           -> Cria um repo git na pasta atual
-git status           -> Mostra o status do trabalho (de cada arquivo)
-git add nome_arquivo -> Adiciona arquivo para ser commitado
-git commit -m "msg"  -> Faz commit do que estava para ser commitado 
-git log              -> Mostra todo o histórico de commit
+[Configuracao e ajuda]
+git help <comando>                   -> exibe a ajuda e opcoes de um comando (ou git help para geral)
+git -v                               -> exibe a versao do Git instalada
+git config --global user.name "<Nome>" -> define o nome do autor nos commits
+git config --global user.email "<email>" -> define o e-mail do autor nos commits
+git config --global init.defaultBranch main -> define main como branch inicial padrao
+git config --global core.editor "<cmd>" -> define o editor padrao (ex.: "code --wait", "nano", "vim")
 
-## FLUXO DE TRABALHO
-1. criar o diretório (pasta) do projeto
-2. iniciar o git dentro do diretório criado (git init .)
-3. edita ou cria arquivos
+[Inicializacao, staging e historico]
+git init .                           -> inicializa um repositorio Git na pasta atual (cria .git/)
+git status                           -> mostra branch atual, arquivos rastreados, nao rastreados e staging
+git status -s                        -> exibe o status de forma resumida (A, M, MM, ??)
+git diff                             -> mostra alteracoes ainda nao enviadas para o staging
+git diff --staged                    -> mostra alteracoes ja preparadas no staging em relacao ao ultimo commit
+git add <arquivo>                    -> envia um arquivo especifico para a area de staging
+git add .                            -> envia todos os arquivos modificados ou novos do diretorio atual
+git reset <arquivo>                  -> remove o arquivo do staging mantendo as alteracoes locais
+git rm --cached <arquivo>            -> remove do rastreamento do Git mantendo o arquivo no disco
+git commit -m "<mensagem>"           -> registra as alteracoes do staging no historico
+git commit -v                        -> abre o editor exibindo o diff completo para escrever o commit
+git log                              -> exibe o historico de commits (q para sair)
+git log -1                           -> exibe apenas o ultimo commit
+git revert <hash>                    -> cria um novo commit desfazendo um commit anterior
+
+[Branches e merge]
+git branch                           -> lista as branches locais e destaca a ativa
+git branch <nome>                    -> cria uma nova branch sem alternar para ela
+git checkout -b <nome>               -> cria uma nova branch e muda imediatamente para ela
+git checkout <nome>                  -> alterna para a branch especificada (ou git switch <nome>)
+git merge <branch>                   -> mescla a <branch> indicada na branch atual
+git branch -d <nome>                 -> remove uma branch local ja mesclada (-D forca mesmo sem merge)
+
+[Remotos, fork e pull request]
+git clone <url> [pasta]              -> clona um repositorio remoto para a maquina local
+git remote add origin <url>          -> vincula o repositorio local ao remoto origin
+git remote add upstream <url-orig>   -> adiciona o repositorio original como remoto upstream
+git remote -v                        -> lista os remotos configurados e suas URLs
+git push -u origin <branch>          -> envia a branch para o origin e configura rastreamento (-u)
+git push origin <branch>             -> envia a branch local para o remoto
+git fetch <remote>                   -> baixa atualizacoes e branches remotas sem mesclar
+git pull origin <branch>             -> baixa alteracoes remotas e faz merge na branch local
+
+[Tags]
+git tag                              -> lista as tags existentes
+git tag -a v1.0.0 -m "<mensagem>"    -> cria uma tag anotada no commit atual
+git push origin v1.0.0               -> envia uma tag especifica para o remoto (ou --tags para todas)
+
+[Fluxo de trabalho basico]
+1. criar ou entrar na pasta do projeto
+2. git init .
+3. criar ou editar arquivos
 4. git status
-5. git add <nome arquivo>
-6. git status
-7. git commit -m "Mensagem estranha"
-8. git status
-9. volta para o passo 3
+5. git add <arquivo> (ou git add .)
+6. git commit -m "<mensagem>"
+7. git log
+8. voltar ao passo 3 para novas iteracoes[cite: 14, 15]
