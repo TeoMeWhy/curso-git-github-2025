@@ -60,7 +60,9 @@ Pessoas participantes:
 
 - Igor Dammous
 - Infoslack
+- Leo Granadier
 - Leo Medeiros
 - Mateus Dantas
 - Tales
 - Téo Calvo
+
